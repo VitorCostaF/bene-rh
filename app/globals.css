@@ -133,6 +133,8 @@ html[data-theme="dark"] .ecosystemToggle:hover{background:#241c16;color:#f7eee4;
 .cta{background:#a34725;color:#fff}
 html[data-theme="dark"] .cta{background:#0d0a08;color:#f7eee4}
 .tableHint{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+/* Contém os rótulos invisíveis das células: sem isso a página inteira rola para o lado no celular. */
+.compareTable{position:relative}
 .compareTable table{width:100%;min-width:650px;border-collapse:collapse;background:var(--paper);color:var(--ink)}
 .compareTable th,.compareTable td{padding:15px 18px;border-bottom:1px solid var(--line);text-align:left;line-height:1.5}
 .compareTable thead{background:var(--ink);color:var(--cream)}
