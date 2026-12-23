@@ -21,6 +21,15 @@ services:
       - traefik.http.routers.benerh.entrypoints=web,websecure
       - traefik.http.routers.benerh.tls.certresolver=myresolver
       - traefik.http.routers.benerh.tls=true
+      # www redireciona para o endereço principal (rota própria: não afeta o certificado do principal)
+      - traefik.http.routers.benerh-www.rule=Host(`www.benerh.com.br`)
+      - traefik.http.routers.benerh-www.entrypoints=web,websecure
+      - traefik.http.routers.benerh-www.tls.certresolver=myresolver
+      - traefik.http.routers.benerh-www.tls=true
+      - traefik.http.routers.benerh-www.middlewares=benerh-www
+      - traefik.http.middlewares.benerh-www.redirectregex.regex=^https?://www\.benerh\.com\.br/(.*)
+      - traefik.http.middlewares.benerh-www.redirectregex.replacement=https://benerh.com.br/$${1}
+      - traefik.http.middlewares.benerh-www.redirectregex.permanent=true
       - traefik.http.middlewares.benerh.headers.SSLRedirect=true
       - traefik.http.middlewares.benerh.headers.STSSeconds=315360000
       - traefik.http.middlewares.benerh.headers.browserXSSFilter=true
